@@ -1,36 +1,758 @@
-# This is a basic workflow to help you get started with Actions
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nithin V — QA Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-name: CI
+  :root {
+    --bg:       #0A0D14;
+    --bg2:      #0F1320;
+    --bg3:      #151926;
+    --border:   rgba(255,255,255,0.07);
+    --accent:   #4F8EF7;
+    --accent2:  #38D9A9;
+    --accent3:  #F7934F;
+    --text:     #E8EDF5;
+    --muted:    #6B7A99;
+    --mono:     'DM Mono', monospace;
+    --head:     'Syne', sans-serif;
+    --body:     'DM Sans', sans-serif;
+  }
 
-# Controls when the workflow will run
-on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+  html { scroll-behavior: smooth; }
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
-jobs:
-  # This workflow contains a single job called "build"
-  build:
-    # The type of runner that the job will run on
-    runs-on: ubuntu-latest
+  /* ── Grid noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(79,142,247,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(56,217,169,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
 
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    background: rgba(10,13,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
 
-      # Runs a single command using the runners shell
-      - name: Run a one-line script
-        run: echo Hello, world!
+  /* ── Sections ── */
+  section { position: relative; z-index: 1; }
 
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
-        run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 5% 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero h1 {
+    font-family: var(--head);
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-role {
+    font-family: var(--head);
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+  .stat-num {
+    font-family: var(--head);
+    font-size: 36px; font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #6ba3f9; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: var(--bg3); transform: translateY(-1px); }
+
+  /* ── Container ── */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 5%; }
+
+  /* ── Section header ── */
+  .sec-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 48px;
+  }
+  .sec-tag {
+    font-family: var(--mono);
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+  .sec-title {
+    font-family: var(--head);
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── About ── */
+  #about { padding: 100px 0; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 16px; line-height: 1.8; }
+  .about-text p strong { color: var(--text); }
+  .about-cards { display: flex; flex-direction: column; gap: 12px; }
+  .about-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .about-card:hover { border-color: rgba(79,142,247,0.3); transform: translateX(4px); }
+  .about-card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .about-card-title { font-weight: 500; font-size: 14px; }
+  .about-card-sub { font-size: 12px; color: var(--muted); }
+
+  /* ── Skills ── */
+  #skills { padding: 100px 0; background: var(--bg2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .skill-group {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .skill-group:hover { border-color: rgba(79,142,247,0.3); }
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 11px; color: var(--accent2);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .pill.accent { background: rgba(79,142,247,0.12); border-color: rgba(79,142,247,0.3); color: var(--accent); }
+
+  /* ── Projects ── */
+  #projects { padding: 100px 0; }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+  .project-card.blue::before  { background: var(--accent); }
+  .project-card.green::before { background: var(--accent2); }
+  .project-card.orange::before{ background: var(--accent3); }
+  .project-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+  .project-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .project-icon.blue   { background: rgba(79,142,247,0.12); }
+  .project-icon.green  { background: rgba(56,217,169,0.12); }
+  .project-icon.orange { background: rgba(247,147,79,0.12); }
+  .project-title {
+    font-family: var(--head);
+    font-size: 17px; font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .project-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 11px; padding: 3px 9px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .project-metrics {
+    display: flex; gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .metric { text-align: center; }
+  .metric-val { font-family: var(--head); font-size: 20px; font-weight: 700; color: var(--text); }
+  .metric-key { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── Experience ── */
+  #experience { padding: 100px 0; background: var(--bg2); }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 6px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.5s forwards;
+  }
+  .tl-item:nth-child(1) { animation-delay: 0.1s; }
+  .tl-item:nth-child(2) { animation-delay: 0.25s; }
+  .tl-dot {
+    position: absolute; left: -34px; top: 5px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg2);
+    box-shadow: 0 0 0 3px rgba(79,142,247,0.2);
+  }
+  .tl-company {
+    font-family: var(--head);
+    font-size: 17px; font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .tl-meta {
+    font-family: var(--mono);
+    font-size: 12px; color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .tl-bullets li {
+    font-size: 14px; color: var(--muted);
+    padding-left: 18px; position: relative; line-height: 1.6;
+  }
+  .tl-bullets li::before {
+    content: '›'; position: absolute; left: 0;
+    color: var(--accent); font-size: 16px; line-height: 1.4;
+  }
+  .tl-bullets li strong { color: var(--text); }
+
+  /* ── Contact ── */
+  #contact { padding: 100px 0; text-align: center; }
+  .contact-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 60px 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 200px;
+    background: radial-gradient(ellipse, rgba(79,142,247,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-box h2 {
+    font-family: var(--head);
+    font-size: 32px; font-weight: 800;
+    margin-bottom: 12px;
+  }
+  .contact-box p { color: var(--muted); margin-bottom: 32px; }
+  .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: rgba(79,142,247,0.4); color: var(--accent); transform: translateY(-1px); }
+  .contact-link .icon { font-size: 16px; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 680px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-stats { gap: 24px; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">nithin.v / portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">// QA Engineer · Automation · Playwright · Python</p>
+  <h1>Hi, I'm <span>Nithin V</span></h1>
+  <p class="hero-role">Quality Assurance Engineer</p>
+  <p class="hero-desc">
+    I build robust test automation frameworks that catch bugs before users do.
+    3.5 years of experience shipping quality software through manual testing, 
+    Playwright automation, Postman API testing, and AI-assisted workflows.
+  </p>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">3.5<span>+</span></div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">200<span>+</span></div>
+      <div class="stat-label">Automated Scenarios</div>
+    </div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div>
+      <div class="stat-num">98<span>%</span></div>
+      <div class="stat-label">Daily Pass Rate</div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+    <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-tag">01</span>
+      <div class="sec-line"></div>
+    </div>
+    <h2 class="sec-title" style="margin-bottom:40px">About Me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a QA Engineer based in <strong>Coimbatore, Tamil Nadu</strong>, currently working at <strong>Span Technology Services</strong>. I specialise in building end-to-end automation frameworks that run reliably in CI/CD pipelines.</p>
+        <p>My approach goes beyond writing test cases — I own the full quality lifecycle, from <strong>requirement analysis</strong> through to automated reporting delivered to the team via Slack and email.</p>
+        <p>I'm passionate about using <strong>AI tools and prompt engineering</strong> to make automation smarter and faster, and I stay current with modern testing practices in agile teams.</p>
+        <p>When I'm not testing, I'm exploring how AI agents can transform the future of QA automation.</p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon" style="background:rgba(79,142,247,0.12);">🎓</div>
+          <div>
+            <div class="about-card-title">B.E. Computer Science Engineering</div>
+            <div class="about-card-sub">Sri Ramakrishna Institute of Technology · 2018–2022</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon" style="background:rgba(56,217,169,0.12);">📍</div>
+          <div>
+            <div class="about-card-title">Coimbatore, Tamil Nadu</div>
+            <div class="about-card-sub">Open to remote & hybrid roles</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon" style="background:rgba(247,147,79,0.12);">⚡</div>
+          <div>
+            <div class="about-card-title">Available for opportunities</div>
+            <div class="about-card-sub">nithinvenkatesh63@gmail.com</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon" style="background:rgba(79,142,247,0.12);">📞</div>
+          <div>
+            <div class="about-card-title">+91 9597557017</div>
+            <div class="about-card-sub">Available on WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-tag">02</span>
+      <div class="sec-line"></div>
+    </div>
+    <h2 class="sec-title" style="margin-bottom:40px">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Automation</div>
+        <div class="skill-pills">
+          <span class="pill accent">Playwright</span>
+          <span class="pill accent">Python</span>
+          <span class="pill">Page Object Model</span>
+          <span class="pill">Test Fixtures</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">API Testing</div>
+        <div class="skill-pills">
+          <span class="pill accent">Postman</span>
+          <span class="pill">REST API</span>
+          <span class="pill">JWT Auth</span>
+          <span class="pill">Pre/Post Scripts</span>
+          <span class="pill">Environment Vars</span>
+          <span class="pill">Data-Driven (Excel)</span>
+          <span class="pill">CRUD Validation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Testing Types</div>
+        <div class="skill-pills">
+          <span class="pill">Functional</span>
+          <span class="pill">Regression</span>
+          <span class="pill">Smoke</span>
+          <span class="pill">Exploratory</span>
+          <span class="pill">Edge Cases</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">CI/CD & Reporting</div>
+        <div class="skill-pills">
+          <span class="pill accent">Jenkins</span>
+          <span class="pill">Slack Alerts</span>
+          <span class="pill">Email Reports</span>
+          <span class="pill">Dashboards</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Performance & DB</div>
+        <div class="skill-pills">
+          <span class="pill">BlazeMeter</span>
+          <span class="pill">Load Testing</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Data Validation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Process & Tools</div>
+        <div class="skill-pills">
+          <span class="pill">Agile / Scrum</span>
+          <span class="pill">STLC</span>
+          <span class="pill accent">Jira</span>
+          <span class="pill">Git</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI & Emerging</div>
+        <div class="skill-pills">
+          <span class="pill accent">AI Agents</span>
+          <span class="pill">Prompt Engineering</span>
+          <span class="pill">AI Script Writing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-tag">03</span>
+      <div class="sec-line"></div>
+    </div>
+    <h2 class="sec-title" style="margin-bottom:40px">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card blue">
+        <div class="project-icon blue">🧾</div>
+        <div class="project-title">Tax Filing Automation Suite</div>
+        <div class="project-desc">
+          End-to-end Playwright (Python) automation framework for a tax-filing product. 
+          Covers 200+ scenarios across positive flows, edge cases, and validation checks. 
+          Jenkins pipeline triggers daily runs with automated Slack and email reporting.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Playwright</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Jenkins</span>
+          <span class="project-tag">Slack API</span>
+          <span class="project-tag">CI/CD</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">200+</div><div class="metric-key">Test Scenarios</div></div>
+          <div class="metric"><div class="metric-val">Daily</div><div class="metric-key">Jenkins Runs</div></div>
+          <div class="metric"><div class="metric-val">98%</div><div class="metric-key">Pass Rate</div></div>
+        </div>
+      </div>
+
+      <div class="project-card orange">
+        <div class="project-icon orange">🔗</div>
+        <div class="project-title">API Test Suite — Postman</div>
+        <div class="project-desc">
+          Internal REST API validation for a tax-filing product covering Create, Update, and Delete operations.
+          Pre/post scripts auto-generate and inject <strong style="color:#F7934F">JWT tokens</strong> into environment variables so every request in the collection authenticates automatically.
+          Excel data sheets drive bulk request hits for data-driven validation.
+          Separate environments configured for <strong style="color:#F7934F">Sprint → Staging → UAT → Sandbox → Live</strong> — one click switches the entire collection.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Postman</span>
+          <span class="project-tag">REST API</span>
+          <span class="project-tag">JWT Auth</span>
+          <span class="project-tag">Pre/Post Scripts</span>
+          <span class="project-tag">Excel Data</span>
+          <span class="project-tag">Multi-Env</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">5</div><div class="metric-key">Environments</div></div>
+          <div class="metric"><div class="metric-val">Auto</div><div class="metric-key">JWT Inject</div></div>
+          <div class="metric"><div class="metric-val">CRUD</div><div class="metric-key">Coverage</div></div>
+        </div>
+      </div>
+
+      <div class="project-card green">
+        <div class="project-icon green">⚡</div>
+        <div class="project-title">Performance Testing Pipeline</div>
+        <div class="project-desc">
+          Load and stress testing setup using BlazeMeter to simulate peak user traffic 
+          during tax season. Identified performance bottlenecks and provided actionable 
+          metrics to the development team for optimisation.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">BlazeMeter</span>
+          <span class="project-tag">Load Testing</span>
+          <span class="project-tag">Stress Testing</span>
+          <span class="project-tag">Performance</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">Peak</div><div class="metric-key">Traffic Sim</div></div>
+          <div class="metric"><div class="metric-val">KPI</div><div class="metric-key">Benchmarks</div></div>
+        </div>
+      </div>
+
+      <div class="project-card orange">
+        <div class="project-icon orange">🤖</div>
+        <div class="project-title">AI-Assisted Test Framework</div>
+        <div class="project-desc">
+          Integrated AI agents and prompt engineering into the automation workflow to 
+          accelerate script writing, identify edge cases, and assist with debugging. 
+          Reduced script creation time significantly across sprint cycles.
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">AI Agents</span>
+          <span class="project-tag">Prompt Engineering</span>
+          <span class="project-tag">Python</span>
+          <span class="project-tag">Playwright</span>
+        </div>
+        <div class="project-metrics">
+          <div class="metric"><div class="metric-val">Faster</div><div class="metric-key">Script Writing</div></div>
+          <div class="metric"><div class="metric-val">AI</div><div class="metric-key">Powered Debug</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-header">
+      <span class="sec-tag">04</span>
+      <div class="sec-line"></div>
+    </div>
+    <h2 class="sec-title" style="margin-bottom:40px">Experience</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-company">Span Technology Services</div>
+        <div class="tl-meta">QA Engineer · Jun 2025 – Present</div>
+        <ul class="tl-bullets">
+          <li>Execute manual and automation testing within <strong>Agile sprint cycles</strong>.</li>
+          <li>Build and maintain <strong>Playwright (Python)</strong> scripts for end-to-end coverage.</li>
+          <li>Perform <strong>API testing in Postman</strong> — validate CRUD operations, auto-generate JWT tokens via pre/post scripts set as environment variables, and switch across Sprint, Staging, UAT, Sandbox and Live environments seamlessly.</li>
+          <li>Design positive, negative, and edge-case scenarios per feature.</li>
+          <li>Use <strong>AI tools and prompt engineering</strong> to accelerate script creation.</li>
+          <li>Track and manage defects through <strong>Jira</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-company">Asscent Global Solutions</div>
+        <div class="tl-meta">QA Engineer · Jul 2022 – May 2025 · 2.5 years</div>
+        <ul class="tl-bullets">
+          <li>Automated <strong>tax-filing product</strong> with <strong>200+ E2E scenarios</strong>; Jenkins ran daily checks.</li>
+          <li>Built <strong>Postman API test suite</strong> — tested internal Create, Update, Delete APIs; pre/post scripts auto-generate and inject JWT tokens; Excel sheets drive bulk data-driven hits; 5 environments (Sprint, Staging, UAT, Sandbox, Live) managed via environment variables.</li>
+          <li>Reduced regression cycle time by <strong>40%</strong> through Playwright automation.</li>
+          <li>Conducted performance testing with <strong>BlazeMeter</strong> for scalability benchmarks.</li>
+          <li>Implemented automated reports delivered via <strong>email and Slack</strong>.</li>
+          <li>Wrote SQL queries for backend data validation and test data management.</li>
+          <li>Participated in Agile ceremonies — sprint planning, stand-ups, retrospectives.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>Let's Connect</h2>
+      <p>Open to QA Engineer roles, automation consulting, and new opportunities.</p>
+      <div class="contact-links">
+        <a href="mailto:nithinvenkatesh63@gmail.com" class="contact-link">
+          <span class="icon">✉</span> nithinvenkatesh63@gmail.com
+        </a>
+        <a href="tel:+919597557017" class="contact-link">
+          <span class="icon">📞</span> +91 9597557017
+        </a>
+        <a href="#" class="contact-link">
+          <span class="icon">💼</span> LinkedIn Profile
+        </a>
+        <a href="#" class="contact-link">
+          <span class="icon">🐙</span> GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>// built by Nithin V · QA Engineer · Coimbatore, India</p>
+</footer>
+
+</body>
+</html>
