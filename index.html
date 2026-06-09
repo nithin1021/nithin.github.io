@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
   :root {
     --bg:       #0A0D14;
     --bg2:      #0F1320;
@@ -22,9 +22,9 @@
     --head:     'Syne', sans-serif;
     --body:     'DM Sans', sans-serif;
   }
- 
+
   html { scroll-behavior: smooth; }
- 
+
   body {
     background: var(--bg);
     color: var(--text);
@@ -33,7 +33,7 @@
     line-height: 1.7;
     overflow-x: hidden;
   }
- 
+
   /* ── Grid noise texture overlay ── */
   body::before {
     content: '';
@@ -45,7 +45,7 @@
     pointer-events: none;
     z-index: 0;
   }
- 
+
   /* ── Nav ── */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -68,10 +68,10 @@
     letter-spacing: 0.03em; transition: color 0.2s;
   }
   .nav-links a:hover { color: var(--text); }
- 
+
   /* ── Sections ── */
   section { position: relative; z-index: 1; }
- 
+
   /* ── Hero ── */
   .hero {
     min-height: 100vh;
@@ -158,10 +158,10 @@
     border: 1px solid var(--border);
   }
   .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: var(--bg3); transform: translateY(-1px); }
- 
+
   /* ── Container ── */
   .container { max-width: 1000px; margin: 0 auto; padding: 0 5%; }
- 
+
   /* ── Section header ── */
   .sec-header {
     display: flex; align-items: center; gap: 16px;
@@ -179,7 +179,7 @@
     font-weight: 700;
     letter-spacing: -0.01em;
   }
- 
+
   /* ── About ── */
   #about { padding: 100px 0; }
   .about-grid {
@@ -207,7 +207,7 @@
   }
   .about-card-title { font-weight: 500; font-size: 14px; }
   .about-card-sub { font-size: 12px; color: var(--muted); }
- 
+
   /* ── Skills ── */
   #skills { padding: 100px 0; background: var(--bg2); }
   .skills-grid {
@@ -239,7 +239,7 @@
     border: 1px solid var(--border);
   }
   .pill.accent { background: rgba(79,142,247,0.12); border-color: rgba(79,142,247,0.3); color: var(--accent); }
- 
+
   /* ── Projects ── */
   #projects { padding: 100px 0; }
   .projects-grid {
@@ -298,7 +298,7 @@
   .metric { text-align: center; }
   .metric-val { font-family: var(--head); font-size: 20px; font-weight: 700; color: var(--text); }
   .metric-key { font-size: 11px; color: var(--muted); margin-top: 2px; }
- 
+
   /* ── Experience ── */
   #experience { padding: 100px 0; background: var(--bg2); }
   .timeline { position: relative; padding-left: 28px; }
@@ -341,7 +341,7 @@
     color: var(--accent); font-size: 16px; line-height: 1.4;
   }
   .tl-bullets li strong { color: var(--text); }
- 
+
   /* ── Contact ── */
   #contact { padding: 100px 0; text-align: center; }
   .contact-box {
@@ -381,7 +381,7 @@
   }
   .contact-link:hover { border-color: rgba(79,142,247,0.4); color: var(--accent); transform: translateY(-1px); }
   .contact-link .icon { font-size: 16px; }
- 
+
   /* ── Footer ── */
   footer {
     text-align: center;
@@ -391,13 +391,13 @@
     font-size: 12px;
     color: var(--muted);
   }
- 
+
   /* ── Animations ── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to   { opacity: 1; transform: translateY(0); }
   }
- 
+
   /* ── Responsive ── */
   @media (max-width: 680px) {
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -407,7 +407,7 @@
 </style>
 </head>
 <body>
- 
+
 <!-- NAV -->
 <nav>
   <div class="nav-logo">nithin.v / portfolio</div>
@@ -419,7 +419,7 @@
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
- 
+
 <!-- HERO -->
 <section class="hero">
   <p class="hero-tag">// QA Engineer · Automation · Playwright · Python</p>
@@ -453,7 +453,7 @@
     <a href="#contact" class="btn btn-ghost">Get In Touch</a>
   </div>
 </section>
- 
+
 <!-- ABOUT -->
 <section id="about">
   <div class="container">
@@ -509,7 +509,7 @@
     </div>
   </div>
 </section>
- 
+
 <!-- SKILLS -->
 <section id="skills">
   <div class="container">
@@ -588,7 +588,7 @@
     </div>
   </div>
 </section>
- 
+
 <!-- PROJECTS -->
 <section id="projects">
   <div class="container">
@@ -598,7 +598,7 @@
     </div>
     <h2 class="sec-title" style="margin-bottom:40px">Projects</h2>
     <div class="projects-grid">
- 
+
       <div class="project-card blue">
         <div class="project-icon blue">🧾</div>
         <div class="project-title">Tax Filing Automation Suite</div>
@@ -620,7 +620,7 @@
           <div class="metric"><div class="metric-val">98%</div><div class="metric-key">Pass Rate</div></div>
         </div>
       </div>
- 
+
       <div class="project-card orange">
         <div class="project-icon orange">🔗</div>
         <div class="project-title">API Test Suite — Postman</div>
@@ -644,7 +644,7 @@
           <div class="metric"><div class="metric-val">CRUD</div><div class="metric-key">Coverage</div></div>
         </div>
       </div>
- 
+
       <div class="project-card green">
         <div class="project-icon green">⚡</div>
         <div class="project-title">Performance Testing Pipeline</div>
@@ -664,7 +664,7 @@
           <div class="metric"><div class="metric-val">KPI</div><div class="metric-key">Benchmarks</div></div>
         </div>
       </div>
- 
+
       <div class="project-card orange">
         <div class="project-icon orange">🤖</div>
         <div class="project-title">AI-Assisted Test Framework</div>
@@ -684,11 +684,11 @@
           <div class="metric"><div class="metric-val">AI</div><div class="metric-key">Powered Debug</div></div>
         </div>
       </div>
- 
+
     </div>
   </div>
 </section>
- 
+
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="container">
@@ -698,7 +698,7 @@
     </div>
     <h2 class="sec-title" style="margin-bottom:40px">Experience</h2>
     <div class="timeline">
- 
+
       <div class="tl-item">
         <div class="tl-dot"></div>
         <div class="tl-company">Span Technology Services</div>
@@ -712,7 +712,7 @@
           <li>Track and manage defects through <strong>Jira</strong>.</li>
         </ul>
       </div>
- 
+
       <div class="tl-item">
         <div class="tl-dot"></div>
         <div class="tl-company">Asscent Global Solutions</div>
@@ -727,11 +727,11 @@
           <li>Participated in Agile ceremonies — sprint planning, stand-ups, retrospectives.</li>
         </ul>
       </div>
- 
+
     </div>
   </div>
 </section>
- 
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="container">
@@ -755,11 +755,11 @@
     </div>
   </div>
 </section>
- 
+
 <!-- FOOTER -->
 <footer>
   <p>// built by Nithin V · QA Engineer · Coimbatore, India</p>
 </footer>
- 
+
 </body>
 </html>
